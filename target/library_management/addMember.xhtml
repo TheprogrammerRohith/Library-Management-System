@@ -1,0 +1,47 @@
+<ui:composition template="/templates/layout.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+    
+    <ui:define name="content">
+        <h:form id="memberForm">
+            <h2>Add a New Member</h2>
+            <p:growl id="messages" showDetail="true" />
+            
+            <div class="form-grid">
+                <h:outputLabel for="name" value="Name:"/>
+                <p:inputText id="name" value="#{memberBean.member.name}" required="true" />
+                
+                <h:outputLabel for="email" value="Email:"/>
+                <p:inputText id="email" value="#{memberBean.member.email}" required="true" />
+                
+                <h:outputLabel />
+                <p:commandButton value="Save Member" action="#{memberBean.save}"
+                                 update="messages memberTable memberForm" />
+            </div>
+        </h:form>
+        
+        <hr style="margin-top: 20px;"/>
+        
+        <h3>All Members</h3>
+        
+        <p:dataTable id="memberTable" value="#{memberBean.members}" var="m"
+                     paginator="true" rows="5" emptyMessage="No members found.">
+            
+            <p:column headerText="ID" sortBy="#{m.id}" style="width: 50px;">
+                <h:outputText value="#{m.id}" />
+            </p:column>
+            
+            <p:column headerText="Name" sortBy="#{m.name}">
+                <h:outputText value="#{m.name}" />
+            </p:column>
+            
+            <p:column headerText="Email" sortBy="#{m.email}">
+                <h:outputText value="#{m.email}" />
+            </p:column>
+            
+        </p:dataTable>
+        
+    </ui:define>
+</ui:composition>

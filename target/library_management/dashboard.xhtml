@@ -1,0 +1,95 @@
+<ui:composition template="/templates/layout.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+    
+    <ui:define name="content">
+        <h:form id="dashboardForm">
+            <h2>Library Dashboard</h2>
+            
+            <p:growl id="messages" showDetail="true" />
+
+            <p:panel header="Activity Overview">
+                <p:panelGrid columns="4" styleClass="ui-noborder" style="width: 100%;">
+                    <h:outputText value="Issued (Today):" style="font-weight: bold;"/>
+                    <h:outputText value="#{dashboardBean.issuedToday}" />
+                    <h:outputText value="Returned (Today):" style="font-weight: bold;"/>
+                    <h:outputText value="#{dashboardBean.returnedToday}" /> <h:outputText value="Issued (This Week):" style="font-weight: bold;"/>
+                    <h:outputText value="#{dashboardBean.issuedThisWeek}" />
+                    <h:outputText value="Returned (This Week):" style="font-weight: bold;"/>
+                    <h:outputText value="#{dashboardBean.returnedThisWeek}" /> <h:outputText value="Issued (This Month):" style="font-weight: bold;"/>
+                    <h:outputText value="#{dashboardBean.issuedThisMonth}" />
+                    <h:outputText value="Returned (This Month):" style="font-weight: bold;"/>
+                    <h:outputText value="#{dashboardBean.returnedThisMonth}" /> <h:outputText value="Total Overdue Right Now:" style="font-weight: bold; color: red;"/>
+                    <h:outputText value="#{dashboardBean.totalOverdue}" style="font-weight: bold; color: red;"/>
+                    <h:outputText/> <h:outputText/> 
+                </p:panelGrid>
+            </p:panel>
+            
+            <hr style="margin-top: 20px;"/>
+
+            <p:panel header="Visual Reports">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder" columnClasses="ui-grid-col-6,ui-grid-col-6">
+                    
+                    <p:panel header="Top Members (Total Books Taken)">
+                        <p:barChart model="#{dashboardBean.memberChart}" style="width:100%;height:300px;" />
+                    </p:panel>
+                    
+                    <p:panel header="System Return Timeliness">
+                        <p:barChart model="#{dashboardBean.timelinessChart}" style="width: 100%; height: 300px;" />
+                    </p:panel>
+                    
+                </p:panelGrid>
+            </p:panel>
+
+            <hr style="margin-top: 20px;"/>
+            
+            <h3>Currently Issued Books</h3>
+            <p:dataTable value="#{dashboardBean.issuedBooks}" var="tx" paginator="true" rows="5"
+                         emptyMessage="No books are currently issued.">
+                
+                <p:column headerText="Book Title" sortBy="#{tx.book.title}">
+                    <h:outputText value="#{tx.book.title}" />
+                </p:column>
+                <p:column headerText="Member" sortBy="#{tx.member.name}">
+                    <h:outputText value="#{tx.member.name}" />
+                </p:column>
+                <p:column headerText="Issue Date" sortBy="#{tx.issueDate}">
+                    <h:outputText value="#{tx.issueDate}" />
+                </p:column>
+                <p:column headerText="Due Date" sortBy="#{tx.dueDate}">
+                    <h:outputText value="#{tx.dueDate}" />
+                </p:column>
+            </p:dataTable>
+            
+            <hr style="margin-top: 20px;"/>
+
+            <h3>Overdue Items</h3>
+            <p:dataTable value="#{dashboardBean.overdueBooks}" var="tx" paginator="true" rows="5"
+                         emptyMessage="No books are currently overdue."
+                         styleClass="#{not empty dashboardBean.overdueBooks ? 'overdue-table' : ''}">
+                
+                <p:column headerText="Book Title" sortBy="#{tx.book.title}">
+                    <h:outputText value="#{tx.book.title}" />
+                </p:column>
+                <p:column headerText="Member" sortBy="#{tx.member.name}">
+                    <h:outputText value="#{tx.member.name}" />
+                </p:column>
+                <p:column headerText="Due Date" sortBy="#{tx.dueDate}">
+                    <h:outputText value="#{tx.dueDate}" style="color: red; font-weight: bold;" />
+                </p:column>
+                <p:column headerText="Member Email" sortBy="#{tx.member.email}">
+                    <h:outputText value="#{tx.member.email}" />
+                </p:column>
+            </p:dataTable>
+
+        </h:form>
+
+        <h:outputStylesheet>
+            .overdue-table {
+                border: 2px solid red !important;
+            }
+        </h:outputStylesheet>
+    </ui:define>
+</ui:composition>

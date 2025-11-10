@@ -1,0 +1,15 @@
+com\example\library_management\dao\BookDAO.class
+com\example\library_management\model\Book.class
+com\example\library_management\bean\TransactionBean.class
+com\example\library_management\bean\MemberBean.class
+com\example\library_management\model\Member.class
+com\example\library_management\converter\BookConverter.class
+com\example\library_management\model\Transaction.class
+com\example\library_management\model\Book$BookStatus.class
+com\example\library_management\bean\BookBean.class
+com\example\library_management\validator\IsbnValidator.class
+com\example\library_management\bean\ReportBean.class
+com\example\library_management\dao\MemberDAO.class
+com\example\library_management\util\JpaUtil.class
+com\example\library_management\converter\MemberConverter.class
+com\example\library_management\dao\TransactionDAO.class

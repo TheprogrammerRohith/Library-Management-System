@@ -1,0 +1,70 @@
+<ui:composition template="/templates/layout.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui"> 
+    
+    <ui:define name="content">
+        <h:form> 
+            <h2>Issue a Book</h2>
+            <p:growl id="messages" showDetail="true" />
+            
+            <div class="form-grid">
+                
+                <h:outputLabel for="bookAC" value="Search Book:"/>
+                <p:autoComplete id="bookAC"
+                                value="#{transactionBean.selectedBook}"
+                                completeMethod="#{transactionBean.completeBook}"
+                                var="b"
+                                itemLabel="#{b != null ? b.title : ''}"
+                                itemValue="#{b}"
+                                converter="bookConverter"  forceSelection="true"
+                                required="true"
+                                placeholder="Click or type to search...">
+                    
+                    <p:column>
+                        <h:outputText value="#{b.title} (#{b.author})" />
+                    </p:column>
+                    <p:column>
+                        <h:outputText value="[AVAILABLE]" 
+              style="font-weight: bold; color: green;" 
+              rendered="#{b.status.name() == 'AVAILABLE'}" />
+
+<h:outputText value="[ISSUED]" 
+              style="font-weight: bold; color: red;" 
+              rendered="#{b.status.name() == 'ISSUED'}" />
+                    </p:column>
+                </p:autoComplete>
+                
+                
+                <h:outputLabel for="memberAC" value="Search Member:"/>
+                <p:autoComplete id="memberAC"
+                                value="#{transactionBean.selectedMember}"
+                                completeMethod="#{transactionBean.completeMember}"
+                                var="m"
+                                itemLabel="#{m != null ? m.name : ''}"
+                                itemValue="#{m}"
+                                converter="memberConverter"  forceSelection="true"
+                                required="true"
+                                placeholder="Click or type to search...">
+                    
+                    <p:column>
+                        <h:outputText value="#{m.name}" />
+                        <h:outputText value=" [OVERDUE]" 
+                                    style="color: red; font-weight: bold; margin-left: 5px;" 
+                                    rendered="#{m.hasOverdue}" />
+                    </p:column>
+                    <p:column>
+                        <h:outputText value="(#{m.email})" style="color: #555;" />
+                    </p:column>
+                </p:autoComplete>
+                
+
+                <h:outputLabel />
+                <p:commandButton value="Issue Book" 
+                                 action="#{transactionBean.issueBook}" 
+                                 update="@form" />
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

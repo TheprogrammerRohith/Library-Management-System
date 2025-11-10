@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Library Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .nav { background: #f0f0f0; padding: 10px; border-radius: 5px; }
+        .nav a { margin-right: 15px; text-decoration: none; font-weight: bold; }
+        .content { margin-top: 20px; border: 1px solid #ccc; padding: 15px; }
+        .form-grid { display: grid; grid-template-columns: 100px 200px; gap: 10px; }
+        .form-grid label { font-weight: bold; }
+        .error { color: red; }
+    </style>
+</h:head>
+
+<h:body>
+    <h1>Library Management System</h1>
+    
+    <div class="nav">
+        <h:link outcome="home" value="Home" />
+        <h:link outcome="addBook" value="Add Book" />
+        <h:link outcome="addMember" value="Add Member" />
+        <h:link outcome="issueBook" value="Issue Book" />
+        <h:link outcome="returnBook" value="Return Book" />
+        <h:link outcome="dashboard" value="Dashboard" />
+    </div>
+
+    <div class="content">
+        <ui:insert name="content">
+            Welcome to the Library!
+        </ui:insert>
+    </div>
+</h:body>
+</html>

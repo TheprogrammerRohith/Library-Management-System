@@ -1,0 +1,68 @@
+<ui:composition template="/templates/layout.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui">
+    
+    <ui:define name="content">
+        <h:form id="bookForm">
+            <h2>Add a New Book</h2>
+            
+            <p:growl id="messages" showDetail="true" />
+            
+            <div class="form-grid">
+                <h:outputLabel for="isbn" value="ISBN:"/>
+                <p:inputText id="isbn" value="#{bookBean.book.isbn}" required="true"
+                             requiredMessage="ISBN is mandatory.">
+                    <f:validator validatorId="isbnValidator" />
+                </p:inputText>
+                
+                <h:outputLabel for="title" value="Title:"/>
+                <p:inputText id="title" value="#{bookBean.book.title}" required="true" />
+                
+                <h:outputLabel for="author" value="Author:"/>
+                <p:inputText id="author" value="#{bookBean.book.author}" />
+                
+                <h:outputLabel />
+                <p:commandButton value="Save Book" action="#{bookBean.save}" 
+                                 update="messages bookTable bookForm" />
+            </div>
+        </h:form>
+        
+        <hr style="margin-top: 20px;"/>
+        
+        <h3>All Books in Library</h3>
+        
+        <p:dataTable id="bookTable" value="#{bookBean.books}" var="b"
+                     paginator="true" rows="5" emptyMessage="No books found.">
+            
+            <p:column headerText="ID" sortBy="#{b.id}" style="width: 50px;">
+                <h:outputText value="#{b.id}" />
+            </p:column>
+            
+            <p:column headerText="ISBN" sortBy="#{b.isbn}">
+                <h:outputText value="#{b.isbn}" />
+            </p:column>
+            
+            <p:column headerText="Title" sortBy="#{b.title}">
+                <h:outputText value="#{b.title}" />
+            </p:column>
+            
+            <p:column headerText="Author" sortBy="#{b.author}">
+                <h:outputText value="#{b.author}" />
+            </p:column>
+            
+            <p:column headerText="Status" sortBy="#{b.status}" style="width: 100px;">
+                <h:outputText value="[AVAILABLE]" 
+              style="font-weight: bold; color: green;" 
+              rendered="#{b.status.name() == 'AVAILABLE'}" />
+
+<h:outputText value="[ISSUED]" 
+              style="font-weight: bold; color: red;" 
+              rendered="#{b.status.name() == 'ISSUED'}" />
+            </p:column>
+            
+        </p:dataTable>
+        
+    </ui:define>
+</ui:composition>
